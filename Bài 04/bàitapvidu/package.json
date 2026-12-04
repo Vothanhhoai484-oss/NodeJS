@@ -1,0 +1,14 @@
+{
+    "name": "baitapvidu",
+    "version": "1.0.0",
+    "description": "Bai 04 - Xay dung web voi Express Framework",
+    "main": "app.js",
+    "scripts": {
+        "start": "node app.js",
+        "dev": "node --watch app.js"
+    },
+    "dependencies": {
+        "express": "^5.1.0",
+        "pug": "^3.0.3"
+    }
+}

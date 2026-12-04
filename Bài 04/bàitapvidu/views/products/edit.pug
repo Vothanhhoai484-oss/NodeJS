@@ -1,0 +1,57 @@
+
+doctype html
+html(lang="vi")
+    head
+        meta(charset="UTF-8")
+        meta(name="viewport" content="width=device-width, initial-scale=1")
+        title= title
+        link(rel="stylesheet" href="/styles.css")
+
+    body
+        header
+            h1 CHINH SUA SAN PHAM
+            nav
+                a(href="/") Trang chu
+                a(href="/todo") To-Do List
+                a(href="/products") Quan ly san pham
+
+        main.container
+            h2 Cap nhat thong tin san pham
+
+            if error
+                .alert= error
+
+            form.product-form(
+                action=`/products/edit/${product.id}`
+                method="POST"
+            )
+                label Ten san pham
+                input(
+                    type="text"
+                    name="name"
+                    value=product.name
+                    required
+                )
+
+                label Gia san pham
+                input(
+                    type="number"
+                    name="price"
+                    value=product.price
+                    min="1"
+                    required
+                )
+
+                label Mo ta
+                input(
+                    type="text"
+                    name="description"
+                    value=product.description
+                )
+
+                button(type="submit") Luu thay doi
+
+                a.button(href="/products") Quay lai
+
+        footer
+            p BAI 04 - EXPRESS FRAMEWORK

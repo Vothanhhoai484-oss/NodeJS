@@ -1,0 +1,82 @@
+
+doctype html
+html(lang="vi")
+    head
+        meta(charset="UTF-8")
+        meta(name="viewport" content="width=device-width, initial-scale=1")
+        title= title
+        link(rel="stylesheet" href="/styles.css")
+
+    body
+        header
+            h1 QUAN LY SAN PHAM
+            nav
+                a(href="/") Trang chu
+                a(href="/todo") To-Do List
+                a(href="/products") Quan ly san pham
+
+        main.container
+            h2 Danh sach san pham
+
+            if error
+                .alert= error
+
+            form.product-form(action="/products/add" method="POST")
+                h3 Them san pham moi
+
+                label Ten san pham
+                input(
+                    type="text"
+                    name="name"
+                    placeholder="Nhap ten san pham"
+                    required
+                )
+
+                label Gia san pham
+                input(
+                    type="number"
+                    name="price"
+                    placeholder="Nhap gia san pham"
+                    min="1"
+                    required
+                )
+
+                label Mo ta
+                input(
+                    type="text"
+                    name="description"
+                    placeholder="Mo ta san pham"
+                )
+
+                button(type="submit") Them san pham
+
+            if products.length
+                table
+                    thead
+                        tr
+                            th STT
+                            th Ten san pham
+                            th Gia
+                            th Mo ta
+                            th Thao tac
+
+                    tbody
+                        each product, index in products
+                            tr
+                                td= index + 1
+                                td= product.name
+                                td= product.price.toLocaleString('vi-VN') + ' VND'
+                                td= product.description
+                                td
+                                    a.button(href=`/products/edit/${product.id}`) Sua
+
+                                    form.inline(
+                                        action=`/products/delete/${product.id}`
+                                        method="POST"
+                                    )
+                                        button.danger(type="submit") Xoa
+            else
+                p Chua co san pham nao!
+
+        footer
+            p BAI 04 - EXPRESS FRAMEWORK

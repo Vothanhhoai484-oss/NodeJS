@@ -1,0 +1,65 @@
+
+doctype html
+html(lang="vi")
+    head
+        meta(charset="UTF-8")
+        meta(name="viewport" content="width=device-width, initial-scale=1")
+        title= title
+        link(rel="stylesheet" href="/styles.css")
+
+    body
+        header
+            h1 TO-DO LIST
+            nav
+                a(href="/") Trang chu
+                a(href="/todo") To-Do List
+                a(href="/products") Quan ly san pham
+
+        main.container
+            h2 Danh sach cong viec
+
+            if error
+                .alert= error
+
+            form.form-row(action="/todo/add" method="POST")
+                input(
+                    type="text"
+                    name="title"
+                    placeholder="Nhap cong viec moi"
+                    required
+                )
+                button(type="submit") Them cong viec
+
+            if tasks.length
+                table
+                    thead
+                        tr
+                            th STT
+                            th Cong viec
+                            th Trang thai
+                            th Thao tac
+
+                    tbody
+                        each task, index in tasks
+                            tr
+                                td= index + 1
+                                td(class=task.completed ? 'done' : '')= task.title
+                                td= task.completed ? 'Da hoan thanh' : 'Chua hoan thanh'
+                                td
+                                    form.inline(
+                                        action=`/todo/toggle/${task.id}`
+                                        method="POST"
+                                    )
+                                        button(type="submit")
+                                            = task.completed ? 'Bo danh dau' : 'Hoan thanh'
+
+                                    form.inline(
+                                        action=`/todo/delete/${task.id}`
+                                        method="POST"
+                                    )
+                                        button.danger(type="submit") Xoa
+            else
+                p Chua co cong viec nao!
+
+        footer
+            p BAI 04 - EXPRESS FRAMEWORK
