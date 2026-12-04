@@ -1,0 +1,13 @@
+{
+    "name": "bt01-express-framework",
+    "version": "1.0.0",
+    "description": "Bai 4 - Xay dung website bang Express Framework",
+    "main": "app.js",
+    "scripts": {
+        "start": "node app.js",
+        "dev": "node --watch app.js"
+    },
+    "dependencies": {
+        "express": "^5.1.0"
+    }
+}
