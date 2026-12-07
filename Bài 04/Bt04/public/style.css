@@ -1,0 +1,229 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #263445;
+    line-height: 1.6;
+}
+
+header {
+    background: linear-gradient(135deg, #164e83, #2563a6);
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+header h1 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+nav {
+    background: #102f50;
+    padding: 15px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #facc15;
+}
+
+main {
+    max-width: 800px;
+    min-height: 500px;
+    margin: 35px auto;
+    padding: 15px;
+}
+
+.form-container,
+.result-container,
+.error-page {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px #00000012;
+}
+
+.form-container h2,
+.result-container h2 {
+    text-align: center;
+    color: #164e83;
+    margin-bottom: 15px;
+}
+
+.description {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #64748b;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.form-group input:focus {
+    outline: 2px solid #60a5fa;
+    border-color: #2563a6;
+}
+
+button,
+.btn {
+    display: inline-block;
+    background: #164e83;
+    color: white;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 6px;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+button {
+    width: 100%;
+}
+
+button:hover,
+.btn:hover {
+    background: #2563a6;
+}
+
+.note {
+    background: #eff6ff;
+    padding: 18px;
+    margin-top: 25px;
+    border-left: 5px solid #2563a6;
+    border-radius: 6px;
+}
+
+.note h3 {
+    color: #164e83;
+    margin-bottom: 8px;
+}
+
+.error-box {
+    background: #fee2e2;
+    color: #b91c1c;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 6px;
+}
+
+.error-box ul {
+    padding-left: 22px;
+}
+
+.student-info {
+    background: #eff6ff;
+    padding: 18px;
+    border-radius: 8px;
+    margin: 20px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+
+th,
+td {
+    border: 1px solid #cbd5e1;
+    padding: 13px;
+    text-align: center;
+}
+
+th {
+    background: #164e83;
+    color: white;
+}
+
+.average-box {
+    background: #164e83;
+    color: white;
+    padding: 25px;
+    text-align: center;
+    border-radius: 10px;
+    margin: 25px 0;
+}
+
+.average-box h1 {
+    font-size: 55px;
+}
+
+.classification {
+    text-align: center;
+    margin: 25px 0;
+    color: #15803d;
+}
+
+.classification h2 {
+    font-size: 30px;
+}
+
+.result-container .btn {
+    display: block;
+    text-align: center;
+}
+
+.error-page {
+    text-align: center;
+}
+
+.error-page h1 {
+    color: #dc2626;
+    font-size: 65px;
+}
+
+.error-page .btn {
+    margin-top: 20px;
+}
+
+footer {
+    background: #102f50;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+@media (max-width: 600px) {
+    main {
+        margin: 15px auto;
+    }
+    .form-container,
+    .result-container {
+        padding: 18px;
+    }
+    table th,
+    table td {
+        padding: 8px;
+        font-size: 13px;
+    }
+}

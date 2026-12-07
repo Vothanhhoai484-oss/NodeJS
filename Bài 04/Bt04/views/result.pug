@@ -1,0 +1,42 @@
+
+extends layout
+
+block content
+    section.result-container
+        h2 KẾT QUẢ HỌC TẬP
+
+        .student-info
+            h3 Thông tin sinh viên
+            p
+                strong Họ và tên:
+                |  #{name}
+
+        table
+            thead
+                tr
+                    th Loại điểm
+                    th Điểm
+                    th Trọng số
+            tbody
+                tr
+                    td Điểm thường xuyên
+                    td= regular
+                    td 20%
+                tr
+                    td Điểm giữa kỳ
+                    td= midterm
+                    td 30%
+                tr
+                    td Điểm cuối kỳ
+                    td= final
+                    td 50%
+
+        .average-box
+            p ĐIỂM TRUNG BÌNH
+            h1= average
+
+        .classification
+            p XẾP LOẠI HỌC TẬP
+            h2= classification
+
+        a.btn(href="/") TÍNH LẠI

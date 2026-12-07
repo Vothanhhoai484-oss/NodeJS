@@ -1,0 +1,72 @@
+
+extends layout
+
+block content
+    section.form-container
+        h2 TÍNH ĐIỂM TRUNG BÌNH
+
+        p.description
+            | Nhập thông tin sinh viên và điểm các bài kiểm tra.
+
+        if errors && errors.length
+            .error-box
+                h3 Vui lòng kiểm tra dữ liệu:
+                ul
+                    each error in errors
+                        li= error
+
+        form(action="/calculate", method="POST")
+            .form-group
+                label(for="name") Họ và tên sinh viên
+                input#name(
+                    type="text",
+                    name="name",
+                    placeholder="Nhập họ và tên",
+                    value=student.name,
+                    required
+                )
+
+            .form-group
+                label(for="regular") Điểm thường xuyên (20%)
+                input#regular(
+                    type="number",
+                    name="regular",
+                    min="0",
+                    max="10",
+                    step="0.1",
+                    placeholder="Nhập điểm từ 0 đến 10",
+                    value=student.regular,
+                    required
+                )
+
+            .form-group
+                label(for="midterm") Điểm giữa kỳ (30%)
+                input#midterm(
+                    type="number",
+                    name="midterm",
+                    min="0",
+                    max="10",
+                    step="0.1",
+                    placeholder="Nhập điểm từ 0 đến 10",
+                    value=student.midterm,
+                    required
+                )
+
+            .form-group
+                label(for="final") Điểm cuối kỳ (50%)
+                input#final(
+                    type="number",
+                    name="final",
+                    min="0",
+                    max="10",
+                    step="0.1",
+                    placeholder="Nhập điểm từ 0 đến 10",
+                    value=student.final,
+                    required
+                )
+
+            button(type="submit") TÍNH ĐIỂM
+
+        .note
+            h3 Công thức tính điểm
+            p Điểm trung bình = Điểm thường xuyên × 20% + Điểm giữa kỳ × 30% + Điểm cuối kỳ × 50%
