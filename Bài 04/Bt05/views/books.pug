@@ -1,0 +1,60 @@
+
+extends layout
+
+block content
+  section.panel
+    h2 DANH SÁCH SÁCH
+
+    if message
+      .success-message= message
+
+    .toolbar
+      form.search-form(action="/books" method="GET")
+        input(
+          type="text"
+          name="keyword"
+          placeholder="Tìm mã, tên sách, tác giả, thể loại..."
+          value=keyword
+        )
+        button(type="submit") Tìm kiếm
+
+      a.btn(href="/books/add") + Thêm sách
+
+    p.total Tổng số sách: #{books.length}
+
+    if books.length > 0
+      .table-wrapper
+        table
+          thead
+            tr
+              th Mã sách
+              th Tên sách
+              th Tác giả
+              th Thể loại
+              th Năm XB
+              th Số lượng
+              th Chức năng
+
+          tbody
+            each book in books
+              tr
+                td= book.code
+                td= book.name
+                td= book.author
+                td= book.category
+                td= book.year
+                td= book.quantity
+                td.actions
+                  a.small-btn(href=`/books/${book.id}`) Chi tiết
+                  a.small-btn.edit(href=`/books/edit/${book.id}`) Sửa
+
+                  form(
+                    action=`/books/delete/${book.id}`
+                    method="POST"
+                    onsubmit="return confirm('Bạn có chắc muốn xóa sách này?')"
+                  )
+                    button.small-btn.delete(type="submit") Xóa
+    else
+      .empty
+        p Không tìm thấy sách phù hợp.
+        a.btn(href="/books") Xem tất cả sách

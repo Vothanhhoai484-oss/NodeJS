@@ -1,0 +1,35 @@
+
+extends layout
+
+block content
+  section.panel.detail-panel
+    h2 CHI TIẾT SÁCH
+
+    .book-detail
+      .book-icon 📚
+
+      h3= book.name
+
+      p
+        strong Mã sách:
+        |  #{book.code}
+
+      p
+        strong Tác giả:
+        |  #{book.author}
+
+      p
+        strong Thể loại:
+        |  #{book.category}
+
+      p
+        strong Năm xuất bản:
+        |  #{book.year}
+
+      p
+        strong Số lượng:
+        |  #{book.quantity}
+
+    .detail-actions
+      a.btn(href=`/books/edit/${book.id}`) Sửa thông tin
+      a.btn.secondary(href="/books") Quay lại

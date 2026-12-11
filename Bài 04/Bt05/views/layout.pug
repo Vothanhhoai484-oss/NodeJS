@@ -1,0 +1,32 @@
+
+doctype html
+html(lang="vi")
+    head
+        meta(charset="UTF-8")
+        meta(name="viewport", content="width=device-width, initial-scale=1.0")
+        meta(name="theme-color", content="#123c69")
+        title= title || "Book Manager"
+
+        link(rel="stylesheet", href="/style.css")
+
+    body
+        header.header
+            .header-content
+                .logo 📚
+                h1 BOOK MANAGER
+                p HỆ THỐNG QUẢN LÝ SÁCH THÔNG MINH
+
+        nav.navbar
+            .nav-container
+                a(href="/") 🏠 Trang chủ
+                a(href="/books") 📖 Danh sách sách
+                a(href="/books/add") ➕ Thêm sách
+
+        main.container
+            block content
+
+        footer.footer
+            h3 BOOK MANAGER
+            p Ứng dụng quản lý sách sử dụng Express Framework
+            p Bài thực hành số 05 - Mô hình MVC
+            p © 2026 - Quản lý sách

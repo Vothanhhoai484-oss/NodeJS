@@ -1,0 +1,14 @@
+{
+    "name": "bt05-quan-ly-sach",
+    "version": "1.0.0",
+    "description": "Website quan ly sach Express MVC",
+    "main": "app.js",
+    "scripts": {
+        "start": "node app.js",
+        "dev": "node --watch app.js"
+    },
+    "dependencies": {
+        "express": "^5.1.0",
+        "pug": "^3.0.3"
+    }
+}

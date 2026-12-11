@@ -1,0 +1,79 @@
+
+extends layout
+
+block content
+  section.panel.form-panel
+    h2= heading
+
+    if errors && errors.length
+      .error-message
+        strong Vui lòng kiểm tra:
+        ul
+          each error in errors
+            li= error
+
+    form(action=action method="POST")
+      .form-group
+        label(for="code") Mã sách
+        input#code(
+          type="text"
+          name="code"
+          value=book.code || ''
+          placeholder="Ví dụ: S011"
+          required
+        )
+
+      .form-group
+        label(for="name") Tên sách
+        input#name(
+          type="text"
+          name="name"
+          value=book.name || ''
+          placeholder="Nhập tên sách"
+          required
+        )
+
+      .form-group
+        label(for="author") Tác giả
+        input#author(
+          type="text"
+          name="author"
+          value=book.author || ''
+          placeholder="Nhập tác giả"
+          required
+        )
+
+      .form-group
+        label(for="category") Thể loại
+        input#category(
+          type="text"
+          name="category"
+          value=book.category || ''
+          placeholder="Ví dụ: Văn học"
+          required
+        )
+
+      .form-group
+        label(for="year") Năm xuất bản
+        input#year(
+          type="number"
+          name="year"
+          value=book.year || ''
+          min="1"
+          max=new Date().getFullYear()
+          required
+        )
+
+      .form-group
+        label(for="quantity") Số lượng
+        input#quantity(
+          type="number"
+          name="quantity"
+          value=book.quantity === undefined ? '' : book.quantity
+          min="0"
+          step="1"
+          required
+        )
+
+      button.btn(type="submit") LƯU THÔNG TIN
+      a.btn.secondary(href="/books") HỦY
